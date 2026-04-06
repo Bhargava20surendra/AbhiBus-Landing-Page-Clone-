@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Bus Booking</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        .custom-navbar {
+            background-color: #f7f5f5;
+            padding: 12px 0;
+        }
+
+        .navbar-brand {
+            font-size: 22px;
+        }
+
+        .trust-text {
+            font-size: 13px;
+            color: #555;
+        }
+
+        .nav-right {
+            font-size: 14px;
+        }
+
+        .nav-item-custom {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .nav-item-custom:hover {
+            color: #d32f2f;
+        }
+
+        .hero {
+            background: url('https://images.unsplash.com/photo-1544620347-c4fd4a3d5957') no-repeat center center/cover;
+            height: 400px;
+            display: flex;
+            align-items: end;
+            justify-content: center;
+        }
+
+        .search-box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .section-title {
+            margin: 40px 0 20px;
+        }
+
+        .footer {
+            background: #222;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .offer-card {
+            border-radius: 12px;
+            overflow: hidden;
+            background: white;
+            transition: 0.3s;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .offer-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+        }
+
+        .offer-card h6 {
+            margin: 5px 0 2px;
+            font-weight: 600;
+        }
+
+        .offer-card p {
+            margin: 0;
+            font-size: 14px;
+            color: gray;
+        }
+
+        .feature-card {
+            padding: 20px;
+            border-radius: 12px;
+            height: 100%;
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Colors like AbhiBus */
+        .bg-light-green {
+            background: #eaf7f0;
+        }
+
+        .bg-light-blue {
+            background: #eef5fb;
+        }
+
+        .bg-light-yellow {
+            background: #fff6e5;
+        }
+
+        .bg-light-purple {
+            background: #f3ecff;
+        }
+
+        .feature-card h5 {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .feature-card p {
+            font-size: 14px;
+            color: #555;
+        }
+
+        .rtc-scroll {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+
+        .rtc-card {
+            position: relative;
+            min-width: 260px;
+            height: 320px;
+            border-radius: 15px;
+            overflow: hidden;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        .rtc-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Dark overlay */
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.2));
+        }
+
+        /* Content */
+        .rtc-content {
+            position: absolute;
+            bottom: 15px;
+            left: 15px;
+            color: white;
+        }
+
+        .rtc-content h5 {
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .rtc-content p {
+            font-size: 13px;
+            margin: 5px 0;
+        }
+
+        .info-text {
+            color: #555;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .info-img {
+            max-width: 80%;
+        }
+
+        .section-heading {
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .price-img {
+            max-width: 80%;
+        }
+
+        .list-style {
+            padding-left: 18px;
+            font-size: 14px;
+            color: #444;
+        }
+
+        .list-style li {
+            margin-bottom: 6px;
+        }
+
+        .info-text {
+            font-size: 15px;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .benefits-list {
+            margin-top: 15px;
+            padding-left: 18px;
+        }
+
+        .benefits-list li {
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #444;
+        }
+
+        .benefits-img {
+            max-width: 80%;
+        }
+
+        .offer-banner {
+            background: linear-gradient(90deg, #ff6a6a, #ff8a8a);
+            border-radius: 15px;
+            padding: 30px;
+            color: white;
+        }
+
+        .offer-text {
+            max-width: 60%;
+        }
+
+        .offer-img {
+            width: 120px;
+        }
+
+        .steps-list {
+            padding-left: 18px;
+        }
+
+        .steps-list li {
+            margin-bottom: 10px;
+            font-size: 15px;
+            color: #444;
+        }
+
+        .how-img {
+            max-width: 80%;
+        }
+
+        .last-img {
+            max-width: 85%;
+        }
+
+        .travels-logos img {
+            height: 40px;
+            opacity: 0.8;
+            transition: 0.3s;
+        }
+
+        .travels-logos img:hover {
+            opacity: 1;
+            transform: scale(1.05);
+        }
+
+        .route-card {
+            background: #f8f8f8;
+            padding: 15px 20px;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+
+        .route-card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .route-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+
+        .tracking-banner {
+            background: linear-gradient(90deg, #7b4cff, #a66cff);
+            border-radius: 15px;
+            padding: 30px;
+            color: white;
+        }
+
+        .tracking-text {
+            max-width: 60%;
+        }
+
+        .tracking-img {
+            width: 180px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg custom-navbar">
+        <div class="container d-flex justify-content-between align-items-center">
+
+            <!-- Left: Logo + Trust -->
+            <div class="d-flex align-items-center gap-3">
+                <a class="navbar-brand mb-0" href="#">
+                    <span style="color:#d32f2f;font-weight:700;">abhi</span><span style="font-weight:700;">bus</span>
+                </a>
+
+                <div class="trust-text">
+                    ⭐ Trusted by <b>5 Crore+ Indians</b>
+                </div>
+            </div>
+
+            <!-- Right: Menu -->
+            <div class="nav-right d-flex align-items-center gap-4">
+
+                <div class="nav-item-custom">
+                    🎁 <span>Offers</span>
+                </div>
+
+                <div class="nav-item-custom">
+                    🎫 <span>Track Ticket</span>
+                </div>
+
+                <div class="nav-item-custom">
+                    🎧 <span>Need Help?</span>
+                </div>
+
+                <div class="nav-item-custom">
+                    👤 <span>Login/Signup</span>
+                </div>
+
+            </div>
+
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <div class="search-box container">
+            <div class="row g-2">
+                <div class="col-md-3">
+                    <input type="text" class="form-control" placeholder="From">
+                </div>
+                <div class="col-md-3">
+                    <input type="text" class="form-control" placeholder="To">
+                </div>
+                <div class="col-md-3">
+                    <input type="date" class="form-control">
+                </div>
+                <div class="col-md-3">
+                    <button class="btn btn-danger w-100">Search Buses</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Popular Routes -->
+    <div class="container">
+        <h3 class="section-title">Popular Routes</h3>
+        <div class="row">
+            <div class="col-md-3">
+                <div class="card p-3">Hyderabad → Bangalore</div>
+            </div>
+            <div class="col-md-3">
+                <div class="card p-3">Chennai → Coimbatore</div>
+            </div>
+            <div class="col-md-3">
+                <div class="card p-3">Delhi → Jaipur</div>
+            </div>
+            <div class="col-md-3">
+                <div class="card p-3">Mumbai → Pune</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Offers Section -->
+    <div class="container mt-5">
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h4 style="font-weight:600;">Bus Booking Discount Offers</h4>
+            <a href="#" style="color:#d32f2f;text-decoration:none;font-weight:500;">
+                View All >
+            </a>
+        </div>
+
+        <div class="row g-3">
+
+            <!-- Offer Card 1 -->
+            <div class="col-md-3">
+                <div class="offer-card">
+                    <img src="https://static.abhibus.com/offerbanners/Feb2026/25/1772000372-720X360_SUPER40.png"
+                        class="img-fluid rounded">
+                    <div class="p-2">
+                        <h6>Super 40</h6>
+                        <p>Up to 40% OFF</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Offer Card 2 -->
+            <div class="col-md-3">
+                <div class="offer-card">
+                    <img src="https://static.abhibus.com/offerbanners/Aug2025/14/1755153534-720x360(1).webp"
+                        class="img-fluid rounded">
+                    <div class="p-2">
+                        <h6>15% OFF</h6>
+                        <p>Use code ABHIFIRST</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Offer Card 3 -->
+            <div class="col-md-3">
+                <div class="offer-card">
+                    <img src="https://static.abhibus.com/offerbanners/Nov2025/01/1761964355-720x360.png"
+                        class="img-fluid rounded">
+                    <div class="p-2">
+                        <h6>Save ₹200</h6>
+                        <p>On Credit Cards</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Offer Card 4 -->
+            <div class="col-md-3">
+                <div class="offer-card">
+                    <img src="https://static.abhibus.com/offerbanners/Nov2024/16/1731757944-Wedding720x360.webp"
+                        class="img-fluid rounded">
+                    <div class="p-2">
+                        <h6>Wedding Offer</h6>
+                        <p>Up to ₹500 OFF</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Why Choose Section -->
+    <div class="container mt-5">
+
+        <h3 style="font-weight:600;">
+            Why Choose AbhiBus for Bus Ticket Booking?
+        </h3>
+
+        <p style="color:#555; max-width:900px;">
+            Experience the next generation of travel with India's 4.8-star rated online bus booking site.
+            Trusted by millions across 6,50,000+ routes, we ensure every journey is smooth, safe, and comfortable.
+        </p>
+
+        <div class="row g-3 mt-3">
+
+            <!-- Card 1 -->
+            <div class="col-md-3">
+                <div class="feature-card bg-light-green">
+                    <h5>📍 6,50,000+ Bus Routes</h5>
+                    <p>Offering unparalleled choices for your travel needs</p>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="col-md-3">
+                <div class="feature-card bg-light-blue">
+                    <h5>🚌 6200+ Bus Partners</h5>
+                    <p>From state RTCs to private partners</p>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="col-md-3">
+                <div class="feature-card bg-light-yellow">
+                    <h5>⚡ Fastest Booking</h5>
+                    <p>Seamless and quick ticket booking experience</p>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="col-md-3">
+                <div class="feature-card bg-light-purple">
+                    <h5>🎧 24/7 Support</h5>
+                    <p>Customer support available anytime</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- RTC Section -->
+    <div class="container mt-5">
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+                <h4 style="font-weight:600;">Book Bus Tickets at AbhiBus</h4>
+                <p style="margin:0;color:#666;">From SRTC (State Road Transport Corporation)</p>
+            </div>
+            <a href="#" style="color:#d32f2f;text-decoration:none;">View All SRTCs</a>
+        </div>
+
+        <div class="rtc-scroll">
+
+            <!-- Card 1 -->
+            <div class="rtc-card">
+                <img src="https://etimg.etb2bimg.com/photo/89314482.cms">
+                <div class="overlay"></div>
+                <div class="rtc-content">
+                    <h5>APSRTC</h5>
+                    <p>Andhra Pradesh State Road Transport Corporation</p>
+                    <button class="btn btn-outline-light btn-sm">Book Now</button>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="rtc-card">
+                <img src="https://tourism.telangana.gov.in/storage/app/media/charminar-landscape.jpg">
+                <div class="overlay"></div>
+                <div class="rtc-content">
+                    <h5>TGSRTC</h5>
+                    <p>Telangana State Road Transport Corporation</p>
+                    <button class="btn btn-outline-light btn-sm">Book Now</button>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="rtc-card">
+                <img
+                    src="https://www.anubhavvacations.in/blog/wp-content/uploads/2024/12/famous-tourist-places-in-karnataka.webp">
+                <div class="overlay"></div>
+                <div class="rtc-content">
+                    <h5>KSRTC</h5>
+                    <p>Karnataka State Road Transport Corporation</p>
+                    <button class="btn btn-outline-light btn-sm">Book Now</button>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="rtc-card">
+                <img src="https://www.peakadventuretour.com/assets/imgs/kerala-tourism-04.webp">
+                <div class="overlay"></div>
+                <div class="rtc-content">
+                    <h5>Kerala RTC</h5>
+                    <p>Kerala Road Transport Corporation</p>
+                    <button class="btn btn-outline-light btn-sm">Book Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Info Section -->
+    <div class="container mt-5">
+
+        <div class="row align-items-center">
+
+            <!-- Left Content -->
+            <div class="col-md-6">
+                <h3 style="font-weight:600;">Online Bus Booking Services</h3>
+
+                <p class="info-text">
+                    AbhiBus is India’s leading online bus ticket booking service provider. Check out budget friendly
+                    offers and save big with discount coupons.
+                </p>
+
+                <p class="info-text">
+                    AbhiBus has simplified the online booking process. You can cancel or change dates easily and save
+                    both time and money.
+                </p>
+
+                <p class="info-text">
+                    Browse all bus routes and use smart filters to ensure a reliable and comfortable journey.
+                </p>
+            </div>
+
+            <!-- Right Image -->
+            <div class="col-md-6 text-center">
+                <img src="https://static.abhibus.com/web/online-bus-booking-service.png" alt="bus illustration"
+                    class="img-fluid info-img">
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Lowest Price Section -->
+    <div class="container mt-5">
+
+        <div class="row align-items-center">
+
+            <!-- Left Image -->
+            <div class="col-md-5 text-center">
+                <img src="https://static.abhibus.com/web/online-bus-ticket-booking-a-l-p.png"
+                    class="img-fluid price-img">
+            </div>
+
+            <!-- Right Content -->
+            <div class="col-md-7">
+
+                <h3 class="section-heading">
+                    Online Bus Ticket Booking at Lowest Price
+                </h3>
+
+                <p class="info-text">
+                    With AbhiBus, travellers can book bus tickets online at the lowest ticket fares.
+                    Choose from a wide range of private buses and SRTC buses for your journey.
+                </p>
+
+                <p class="info-text">
+                    Below are different types of buses available:
+                </p>
+
+                <!-- Bus Types Grid -->
+                <div class="row">
+
+                    <div class="col-4">
+                        <ul class="list-style">
+                            <li>AC Buses</li>
+                            <li>Non AC Buses</li>
+                            <li>Ordinary Buses</li>
+                            <li>Mini Buses</li>
+                            <li>Luxury Buses</li>
+                        </ul>
+                    </div>
+
+                    <div class="col-4">
+                        <ul class="list-style">
+                            <li>Volvo AC Buses</li>
+                            <li>Sleeper AC Buses</li>
+                            <li>Sleeper Buses</li>
+                            <li>Deluxe Buses</li>
+                            <li>Seater AC</li>
+                        </ul>
+                    </div>
+
+                    <div class="col-4">
+                        <ul class="list-style">
+                            <li>Double Decker</li>
+                            <li>Mercedes Buses</li>
+                            <li>Electric Buses</li>
+                            <li>Express Buses</li>
+                        </ul>
+                    </div>
+
+                </div>
+
+                <!-- Bottom Paragraph -->
+                <p class="info-text mt-3">
+                    Ticket prices depend on bus type, route distance, amenities, and season.
+                    Bus travel remains one of the most cost-effective and convenient options.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Benefits Section -->
+    <div class="container mt-5">
+
+        <div class="row align-items-center">
+
+            <!-- Left Content -->
+            <div class="col-md-7">
+
+                <h3 class="section-heading">
+                    Benefits of Booking Bus Tickets Online
+                </h3>
+
+                <p class="info-text">
+                    Online ticket booking is easy, fast, and hassle-free. It eliminates long queues
+                    and provides a smooth experience for travellers.
+                </p>
+
+                <ul class="benefits-list">
+                    <li>Avoid standing in long queues</li>
+                    <li>No hassle of travel agents</li>
+                    <li>Choose from multiple bus services</li>
+                    <li>Book private and SRTC buses</li>
+                    <li>Check seat availability online</li>
+                    <li>View bus timings and ticket prices</li>
+                    <li>Access cashback & discount offers</li>
+                    <li>Free cancellation options</li>
+                    <li>24/7 customer support</li>
+                    <li>Safe and secure transactions</li>
+                </ul>
+
+            </div>
+
+            <!-- Right Image -->
+            <div class="col-md-5 text-center">
+                <img src="https://static.abhibus.com/web/online-bus-ticket-booking-benefits.png"
+                    class="img-fluid benefits-img">
+            </div>
+
+        </div>
+
+    </div>
+    <!-- Offers Banner -->
+    <div class="container mt-5">
+        <div class="offer-banner d-flex align-items-center justify-content-between">
+
+            <!-- Left Content -->
+            <div class="offer-text">
+                <h4>Offers on Bus Booking</h4>
+                <p>
+                    Travellers can find exclusive AbhiBus. You can book bus tickets at the lowest price to any
+                    destination in India.Choose bus discount coupons, cashback and more on ticket fares from operators
+                    offering the lowest, mid-range, and highest prices on AbhiBus. Check for bus ticket price
+                    comparisons, select your preferred bus for bus booking, apply coupon code and save money on your bus
+                    journey today!
+                </p>
+            </div>
+
+            <!-- Right Image -->
+            <div>
+                <img src="https://cdn-icons-png.flaticon.com/512/2921/2921822.png" class="offer-img">
+            </div>
+
+        </div>
+    </div>
+    <!-- How to Book Section -->
+    <div class="container mt-5">
+
+        <h3 class="section-heading">
+            How to Book Bus Tickets Online on AbhiBus
+        </h3>
+
+        <p class="info-text">
+            Booking bus tickets online is simple and secure. Follow the steps below:
+        </p>
+
+        <div class="row mt-3">
+
+            <!-- Left Image -->
+            <div class="col-md-5 text-center">
+                <img src="https://static.abhibus.com/web/how-to-book-bus-ticket-online.png" class="img-fluid how-img">
+            </div>
+
+            <!-- Right Steps -->
+            <div class="col-md-7">
+                <ul class="steps-list">
+                    <li>Enter source and destination cities</li>
+                    <li>Select journey date</li>
+                    <li>Click on search</li>
+                    <li>Choose bus operator</li>
+                    <li>Select seat and boarding point</li>
+                    <li>Proceed to payment</li>
+                    <li>Enter passenger details</li>
+                    <li>Confirm booking</li>
+                </ul>
+            </div>
+
+        </div>
+
+    </div>
+    <!-- Last Hour Booking -->
+    <div class="container mt-5">
+
+        <div class="row align-items-center">
+
+            <!-- Left Content -->
+            <div class="col-md-7">
+                <h3 class="section-heading">Last Hour Ticket Booking</h3>
+
+                <p class="info-text">
+                    Most bus bookings are unplanned. AbhiBus ensures buses are available
+                    round the clock with multiple schedules and last-minute deals.
+                </p>
+
+                <p class="info-text">
+                    Compare prices, check availability, and book tickets instantly.
+                    Choose from multiple pickup and drop points across India.
+                </p>
+            </div>
+
+            <!-- Right Image -->
+            <div class="col-md-5 text-center">
+                <img src="https://static.abhibus.com/web/last-hour-ticket-booking.png" class="img-fluid last-img">
+            </div>
+
+        </div>
+
+    </div>
+    <!-- Top Private Travels -->
+    <div class="container mt-5">
+
+        <h4 class="section-heading">Top Private Travels</h4>
+
+        <div class="d-flex flex-wrap justify-content-between align-items-center mt-4 travels-logos">
+
+            <img src="https://static.abhibus.com//travels-logos/freshbus.webp">
+            <img src="https://static.abhibus.com/busimages/img/zingbus-logo.png">
+            <img src="https://static.abhibus.com//Intrcity%20smartbus/Intrcity%20smartbus.webp">
+            <img src="https://static.abhibus.com/travels-logos/flixbus.webp">
+            <img src="https://static.abhibus.com/Logos/shyamoli.webp">
+
+        </div>
+
+    </div>
+    <!-- Popular Routes Cards -->
+    <div class="container mt-5">
+
+        <h3 class="section-heading">Popular Bus Routes</h3>
+
+        <p class="info-text">
+            Compare bus schedules, timings and prices to book tickets easily across India.
+        </p>
+
+        <div class="row g-3 mt-3">
+
+            <!-- Card -->
+            <div class="col-md-6">
+                <div class="route-card d-flex justify-content-between align-items-center">
+                    <div class="d-flex align-items-center gap-3">
+                        <img src="https://static.abhibus.com/web/hyderabad.png" class="route-img">
+                        <span>Bangalore → Hyderabad</span>
+                    </div>
+                    <button class="btn btn-outline-dark btn-sm">View Buses</button>
+                </div>
+            </div>
+
+            <!-- Repeat -->
+            <div class="col-md-6">
+                <div class="route-card d-flex justify-content-between align-items-center">
+                    <div class="d-flex align-items-center gap-3">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/9/92/Prakasham_Barriage%2C_Vijayawada.jpg"
+                            class="route-img">
+                        <span>Hyderabad → Vijayawada</span>
+                    </div>
+                    <button class="btn btn-outline-dark btn-sm">View Buses</button>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="route-card d-flex justify-content-between align-items-center">
+                    <div class="d-flex align-items-center gap-3">
+                        <img src="https://static.abhibus.com/web/chennai.png" class="route-img">
+                        <span>Bangalore → Chennai</span>
+                    </div>
+                    <button class="btn btn-outline-dark btn-sm">View Buses</button>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="route-card d-flex justify-content-between align-items-center">
+                    <div class="d-flex align-items-center gap-3">
+                        <img src="https://www.oyorooms.com/travel-guide/wp-content/uploads/2021/07/Visakhapatnam_Image1-1.jpg"
+                            class="route-img">
+                        <span>Hyderabad → Visakhapatnam</span>
+                    </div>
+                    <button class="btn btn-outline-dark btn-sm">View Buses</button>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="route-card d-flex justify-content-between align-items-center">
+                    <div class="d-flex align-items-center gap-3">
+                        <img src="https://static.abhibus.com/web/delhi.png" class="route-img">
+                        <span>Delhi → Jaipur</span>
+                    </div>
+                    <button class="btn btn-outline-dark btn-sm">View Buses</button>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="route-card d-flex justify-content-between align-items-center">
+                    <div class="d-flex align-items-center gap-3">
+                        <img src="https://static.abhibus.com/web/chennai.png" class="route-img">
+                        <span>Chennai → Madurai</span>
+                    </div>
+                    <button class="btn btn-outline-dark btn-sm">View Buses</button>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+    <!-- Live Tracking Banner -->
+    <div class="container mt-5">
+
+        <div class="tracking-banner d-flex align-items-center justify-content-between">
+
+            <!-- Left Content -->
+            <div class="tracking-text">
+                <h3>Track Your Bus Live Location</h3>
+
+                <p>
+                    AbhiBus provides live bus tracking so passengers can check real-time
+                    location and plan their journey better.
+                </p>
+
+                <p>
+                    Track your bus using booking ID or mobile number and stay updated
+                    with arrival and departure timings.
+                </p>
+            </div>
+
+            <!-- Right Image -->
+            <div>
+                <img src="https://cdn-icons-png.flaticon.com/512/854/854878.png" class="tracking-img">
+            </div>
+
+        </div>
+
+    </div>
+    <!-- FAQ Section -->
+    <div class="container mt-5">
+
+        <h4 class="section-heading">Online Bus Booking FAQ’s</h4>
+
+        <div class="accordion mt-3" id="faq">
+
+            <!-- Item 1 -->
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#q1">
+                        How do you book bus tickets online?
+                    </button>
+                </h2>
+                <div id="q1" class="accordion-collapse collapse show">
+                    <div class="accordion-body">
+                        Enter source, destination, date → search buses → select seat → pay → confirm booking.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q2">
+                        Do I need an account?
+                    </button>
+                </h2>
+                <div id="q2" class="accordion-collapse collapse">
+                    <div class="accordion-body">
+                        No, you can book using mobile number, but account gives extra benefits.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q3">
+                        Can I cancel tickets?
+                    </button>
+                </h2>
+                <div id="q3" class="accordion-collapse collapse">
+                    <div class="accordion-body">
+                        Yes, cancellation depends on operator policy and timing.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Footer
+    <div class="footer mt-5">
+        <p>© 2026 BusBooking. All rights reserved.</p>
+    </div> -->
+    <!-- FONT AWESOME -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<!-- FULL FOOTER -->
+<div class="bg-light mt-5 pt-4 border-top">
+
+  <div class="container">
+
+    <!-- ABOUT SECTION -->
+    <div class="mb-4">
+      <h3 class="fw-bold">About AbhiBus</h3>
+      <p class="text-secondary large">
+        AbhiBus, over the years, has strived to deliver easy booking solutions to its customers. 
+        Our continued efforts have resulted in AbhiBus becoming one of the leading and top-rated 
+        bus booking platforms in India for various bus services. We have a strong presence with 
+        a ticket inventory from over 6200 bus partners and 650000 route options on our app and website.
+      </p>
+
+      <p class="text-secondary large">
+        Founded in the year 2008, AbhiBus is a pioneer in providing end-to-end software and other 
+        value-added solutions such as e-ticketing systems, fleet management solutions, vehicle 
+        tracking systems, passenger information systems, and logistics management backed by a 
+        24x7 customer support center.
+      </p>
+
+      <a href="#" class="text-danger small text-decoration-none">Know more about AbhiBus</a>
+    </div>
+
+    <!-- TABS -->
+    <ul class="nav nav-tabs border-bottom mb-3">
+      <li class="nav-item">
+        <a class="nav-link active text-danger fw-semibold" href="#">Top Bus Routes</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link text-dark" href="#">Buses From Top Cities</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link text-dark" href="#">Top RTC Buses</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link text-dark" href="#">Top Bus Services</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link text-dark" href="#">Quick Links</a>
+      </li>
+    </ul>
+
+    <!-- ROUTES GRID -->
+    <div class="row small text-secondary">
+
+      <div class="col-md-3 col-6">
+        <p>Hyderabad to Bangalore Bus</p>
+        <p>Vijayawada to Hyderabad Bus</p>
+        <p>Chennai to Madurai Bus</p>
+        <p>Mumbai to Ahmedabad Bus</p>
+        <p>Ahmedabad to Rajkot Bus</p>
+        <p>Jaipur to Ahmedabad Bus</p>
+        <p>Delhi to Jaipur Bus</p>
+      </div>
+
+      <div class="col-md-3 col-6">
+        <p>Hyderabad to Vijayawada Bus</p>
+        <p>Bangalore to Hyderabad Bus</p>
+        <p>Chennai to Coimbatore Bus</p>
+        <p>Indore to Bhopal Bus</p>
+        <p>Ahmedabad to Indore Bus</p>
+        <p>Delhi to Lucknow Bus</p>
+      </div>
+
+      <div class="col-md-3 col-6">
+        <p>Hyderabad to Mumbai Bus</p>
+        <p>Bangalore to Chennai Bus</p>
+        <p>Mumbai to Pune Bus</p>
+        <p>Indore to Ahmedabad Bus</p>
+        <p>Udaipur to Jaipur Bus</p>
+        <p>Delhi to Gorakhpur Bus</p>
+      </div>
+
+      <div class="col-md-3 col-6">
+        <p>Vijayawada to Bangalore Bus</p>
+        <p>Chennai to Bangalore Bus</p>
+        <p>Mumbai to Hyderabad Bus</p>
+        <p>Ahmedabad to Jaipur Bus</p>
+        <p>Jaipur to Delhi Bus</p>
+        <p>Delhi to Shimla Bus</p>
+      </div>
+
+    </div>
+
+    <!-- IMPORTANT LINKS -->
+    <div class="mt-4">
+      <h6 class="fw-bold text-muted">Important Links</h6>
+
+      <div class="d-flex flex-wrap gap-3 small text-secondary">
+        <a href="#" class="text-decoration-none text-secondary">Home</a>
+        <a href="#" class="text-decoration-none text-secondary">Offer</a>
+        <a href="#" class="text-decoration-none text-secondary">About</a>
+        <a href="#" class="text-decoration-none text-secondary">Contact</a>
+        <a href="#" class="text-decoration-none text-secondary">FAQ's</a>
+        <a href="#" class="text-decoration-none text-secondary">Terms</a>
+        <a href="#" class="text-decoration-none text-secondary">Privacy</a>
+        <a href="#" class="text-decoration-none text-secondary">Responsible Disclosure</a>
+        <a href="#" class="text-decoration-none text-secondary">Operators</a>
+        <a href="#" class="text-decoration-none text-secondary">Routes</a>
+        <a href="#" class="text-decoration-none text-secondary">Careers</a>
+        <a href="#" class="text-decoration-none text-secondary">Our Management</a>
+        <a href="#" class="text-decoration-none text-secondary">Investors Relations</a>
+      </div>
+    </div>
+
+    <!-- DIVIDER -->
+    <hr class="my-3">
+
+    <!-- BOTTOM FOOTER -->
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-center small text-muted pb-3">
+
+      <!-- LEFT -->
+      <div class="mb-2 mb-md-0 text-center text-md-start">
+        AbhiBus | ixigo | ConfirmTkt &nbsp; © 2025 Le Travenues Technology Ltd. India.<br>
+        All brands are trademarks of their respective owners • 
+        <a href="#" class="text-decoration-none text-muted">Privacy</a> • 
+        <a href="#" class="text-decoration-none text-muted">Terms of Use</a> • 
+        <a href="#" class="text-decoration-none text-muted">Career</a> • 
+        <a href="#" class="text-decoration-none text-muted">Customer Service</a>
+      </div>
+
+      <!-- SOCIAL -->
+      <div class="d-flex gap-3 fs-5 mt-2 mt-md-0">
+        <a href="#" class="text-dark"><i class="fab fa-facebook"></i></a>
+        <a href="#" class="text-dark"><i class="fab fa-x-twitter"></i></a>
+        <a href="#" class="text-dark"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="text-dark"><i class="fab fa-linkedin"></i></a>
+        <a href="#" class="text-dark"><i class="fab fa-youtube"></i></a>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
